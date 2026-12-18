@@ -37,7 +37,7 @@ object General {
     /** T-106: home screen "Classic" (the big preview as before T-103 / T-104); default: the new big preview. */
     var homeClassic by mutableStateOf(false)
     /** T-163: the tile row (Live TV, Movies, Series, ...) on the new home screen; default off, as the new home never showed it. */
-    var homeTiles by mutableStateOf(false)
+    var homeTiles by mutableStateOf(true)
     /** W-002: "Movies" / "Series" in the sidebar open the categories screen right away instead of their home page. */
     var vodCats by mutableStateOf(false)
     /** Live TV: show the quality variants of one channel (8K/4K/FHD/HD/SD) as a single row. */
@@ -60,8 +60,11 @@ object General {
     var sys24 by mutableStateOf(true)
     var fontIdx by mutableIntStateOf(0)
     var textScaleIdx by mutableIntStateOf(1)
-    /** Default aspect ratio in the player (index in [ASPECT_NAMES]). */
-    var defaultAspect by mutableIntStateOf(0)
+    /**
+     * Default aspect ratio in the player (index in [ASPECT_NAMES]). 1 = "Zuschneiden": the picture fills the screen and the
+     * overhang is cut (T-221: the viewer wants no black bars on the TV; "Einpassen" stays in the player settings).
+     */
+    var defaultAspect by mutableIntStateOf(1)
     /**
      * Aspect ratios (round 14). Order must match the `when` in PlayerScreen: 0 = fit, 1 = zoom (crop to fill the
      * screen), 2 = stretch (RESIZE_MODE_FILL, distorts). 0–2 differ only if the picture has a different aspect ratio
@@ -146,7 +149,7 @@ object General {
         // big preview at all, so no trailer there either
         trailerHome = p.getBoolean("trailer_home", true)
         homeClassic = p.getBoolean("home_classic", false)
-        homeTiles = p.getBoolean("home_tiles", false)
+        homeTiles = p.getBoolean("home_tiles", true)
         vodCats = p.getBoolean("vod_cats", false)
         bundleLive = p.getBoolean("bundle_live", true)
         channelRowSize = p.getInt("channel_row_size", 1).coerceIn(0, 2)
@@ -173,7 +176,7 @@ object General {
         fontIdx = if (p.contains("font2")) p.getInt("font2", 0).coerceIn(0, FONTS.lastIndex)
             else p.getInt("font", 0).let { old -> if (old in 1..4) old + 2 else 0 }
         textScaleIdx = p.getInt("text_scale", 1).coerceIn(0, TEXT_SCALES.lastIndex)
-        defaultAspect = p.getInt("aspect", 0).coerceIn(0, ASPECT_NAMES.lastIndex)
+        defaultAspect = p.getInt("aspect", 1).coerceIn(0, ASPECT_NAMES.lastIndex)
         heroSec = p.getInt("hero_sec", 9).coerceIn(0, 60)
         showClock = p.getBoolean("show_clock", true)
         sportLive = p.getBoolean("sport_live", true)

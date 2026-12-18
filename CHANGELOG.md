@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Start page (T-221): the home screen now shows a channel instead of the poster slideshow, in the arrangement of the reference dashboard (IBO Player Pro): channel name, category, the running show with its progress and a large "Watch now", with a "Favorites" pill at the top right. The picture of the channel fills the whole banner (the last frame seen, otherwise its logo). The slideshow stays on the Movies and Series pages
+- Start page (T-221): the tile row is on by default and carries the tiles of the reference (Live TV, Movies, Series, Catch Up, Search, Playlist, Settings); the tiles are taller, with the icon above the label and the count below. Favorites and My list stay in the sidebar, nothing is removed
+- Player (T-221): the picture fills the screen by default ("Crop"), so no black bars on live TV; "Fit" and the other picture formats stay in the player settings. The same holds for the preview pictures
+- Live TV (T-221): the right-hand side shows the picture of the highlighted channel with the actions Catch Up, Favorites and Full screen under it, as in the reference; Catch Up opens the archive at that channel. A running preview there needs the switch "Preview in the TV guide" (a second connection of the provider)
+- Texts (T-221): "Full screen", "Channels, movies, series" and "Picture, sound, menu" added for all app languages (drafted by the assistant, native review open)
+
 ## 1.5.7 (versionCode 23)
 
 - Docs: README screenshots updated with new images of the home screen, movies, series, TV guide, sports hub, search, settings, design, and the phone remote.

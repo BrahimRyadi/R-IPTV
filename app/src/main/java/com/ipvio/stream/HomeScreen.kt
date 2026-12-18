@@ -560,13 +560,25 @@ fun HomeScreen(
     val seriesCount = if (series.isEmpty() && PlaylistStore.loading) lastSeries[0] else series.size
     // T-212c: the style decides between the tiles' own hues and the neutral tone (DS.tileTone)
     val tLive = DS.tileTone(DS.TileLive); val tMovies = DS.tileTone(DS.TileMovies); val tSeries = DS.tileTone(DS.TileSeries)
-    val tFavs = DS.tileTone(DS.TileFavorites); val tMyList = DS.tileTone(DS.TileMyList)
+    val tCatch = DS.tileTone(DS.TileCatchup); val tSearch = DS.tileTone(DS.TileSearch)
+    val tPlaylist = DS.tileTone(DS.TilePlaylist); val tSettings = DS.tileTone(DS.TileSettings)
+    // IBO arrangement (T-221): Live, Movies, Series, Catch Up, Search, Change playlist, Settings. Favorites and My list stay
+    // in the sidebar, so nothing is lost; the catch-up tile shows how many channels offer an archive.
+    val archiveCount = Catchup.count
+    val playlistName = PlaylistStore.lists.getOrNull(PlaylistStore.active)?.name ?: Lang.tr("Playlist")
     val tiles = listOf(
-        QuickTile("Live TV", "$liveCount Sender", 3, tLive.top, tLive.bottom, tLive.icon, logos = liveLogos) { onTab(3) },
-        QuickTile("Filme", "$movieCount Filme", 1, tMovies.top, tMovies.bottom, tMovies.icon, image = tileImg[1]) { onTab(1) },
-        QuickTile("Serien", "$seriesCount Serien", 2, tSeries.top, tSeries.bottom, tSeries.icon, image = tileImg[2]) { onTab(2) },
-        QuickTile("Favoriten", "Deine Auswahl", 7, tFavs.top, tFavs.bottom, tFavs.icon, image = tileImg[MenuLogic.FAVS]) { onTab(MenuLogic.FAVS) },
-        QuickTile("Meine Liste", "${watchList.count { it.kind != Kind.LIVE }} Titel", 8, tMyList.top, tMyList.bottom, tMyList.icon, image = tileImg[MenuLogic.MYLIST]) { onTab(MenuLogic.MYLIST) }
+        QuickTile(Lang.tr("Live TV"), "$liveCount " + Lang.tr("Sender"), 3, tLive.top, tLive.bottom, tLive.icon, logos = liveLogos) { onTab(3) },
+        QuickTile(Lang.tr("Filme"), "$movieCount " + Lang.tr("Filme"), 1, tMovies.top, tMovies.bottom, tMovies.icon, image = tileImg[1]) { onTab(1) },
+        QuickTile(Lang.tr("Serien"), "$seriesCount " + Lang.tr("Serien"), 2, tSeries.top, tSeries.bottom, tSeries.icon, image = tileImg[2]) { onTab(2) },
+        QuickTile(
+            Lang.tr("Archiv"), HomeHeroLogic.catchupSub(archiveCount, Lang.tr("Sender"), Lang.tr("Sendungen nachträglich ansehen")),
+            12, tCatch.top, tCatch.bottom, tCatch.icon
+        ) { onTab(MenuLogic.ARCHIVE) },
+        QuickTile(Lang.tr("Suche"), Lang.tr("Sender, Filme, Serien"), 4, tSearch.top, tSearch.bottom, tSearch.icon) { onTab(4) },
+        QuickTile(Lang.tr("Playlist"), playlistName, 9, tPlaylist.top, tPlaylist.bottom, tPlaylist.icon, aicon = AIcon.Download) {
+            SettingsNav.openPage = 9; onTab(MenuLogic.SETTINGS)
+        },
+        QuickTile(Lang.tr("Einstellungen"), Lang.tr("Bild, Ton, Menü"), 5, tSettings.top, tSettings.bottom, tSettings.icon) { onTab(MenuLogic.SETTINGS) }
     )
     DisposableEffect(Unit) { onDispose { HomeReturn.returning = true } }
 
@@ -858,7 +870,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                tab == 3 -> LiveTab(live, liveP, favLive, onOpen, onPlayNow)
+                tab == 3 -> LiveTab(live, liveP, favLive, onOpen, onPlayNow) { ch -> AppNav.archiveChannel = ch.id; onTab(MenuLogic.ARCHIVE) }
                 tab == MenuLogic.ARCHIVE -> ArchivePage(live) { c, e, l -> ZapContext.list = l; ZapContext.key = null; AppNav.archiveShow = c.id to e; onOpen(c) }
                 tab == MenuLogic.SPORT -> SportHub(live) { ch, l -> ZapContext.list = l; ZapContext.key = null; onOpen(ch) }
                 // The selected row stays in the lower half (PivotSpec); rows above are hidden so that at the top
@@ -885,7 +897,14 @@ fun HomeScreen(
                     when (tab) {
                         0 -> {
                             // Order and selection of the blocks: Settings > Customize home (HomeLayout)
-                            if (ready.isNotEmpty() && HomeLayout.shown("hero")) item(key = "hero") { Hero(ready.toList(), heroH, true, onOpen, onPlayNow, header, { heroScroll(states[0]) }) { scope.launch { states[0].animateScrollToItem(0) } } }
+                            // T-221: the start page shows the selected channel (IBO arrangement) instead of the poster slideshow:
+                            // name, running show and "Watch now". The slideshow stays on the movie and series area.
+                            if (live.isNotEmpty() && HomeLayout.shown("hero")) item(key = "hero") {
+                                LiveHero(live, bbItemState, heroH, header, onPlay = onPlayNow, onFavorites = { onTab(MenuLogic.FAVS) }) {
+                                    scope.launch { states[0].animateScrollToItem(0) }
+                                }
+                            }
+                            else if (ready.isNotEmpty() && HomeLayout.shown("hero")) item(key = "hero") { Hero(ready.toList(), heroH, true, onOpen, onPlayNow, header, { heroScroll(states[0]) }) { scope.launch { states[0].animateScrollToItem(0) } } }
                             else item(key = "top") { header(Modifier) }
                             val wl = wlVod
                             for (blockId in BillboardLogic.homeOrder(HomeLayout.order, General.homeClassic, General.homeTiles)) {

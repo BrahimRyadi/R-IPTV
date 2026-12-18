@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -63,6 +64,14 @@ fun ArchivePage(live: List<Item>, onPlay: (Item, EpgEntry, List<Item>) -> Unit) 
     var selId by remember { mutableStateOf(ArchiveMemory.channel) }
     var focusedId by remember { mutableStateOf<String?>(null) }
     val ch = channels.firstOrNull { it.id == selId } ?: channels.firstOrNull()
+    val catState = remember { LazyListState() }
+    // T-221: opened from the Live TV preview ("Catch Up"): start at that channel instead of at the top of the list
+    LaunchedEffect(Unit) {
+        val want = AppNav.archiveChannel ?: return@LaunchedEffect
+        AppNav.archiveChannel = null
+        val i = channels.indexOfFirst { it.id == want }
+        if (i >= 0) { selId = want; ArchiveMemory.channel = want; catState.scrollToItem(i) }
+    }
     // The shown channel follows the focus after a short pause, so that scrolling the list does not load every channel
     LaunchedEffect(focusedId) {
         val f = focusedId
@@ -87,7 +96,7 @@ fun ArchivePage(live: List<Item>, onPlay: (Item, EpgEntry, List<Item>) -> Unit) 
             // Channels
             Column(Modifier.width(dpx(440))) {
                 Text("Sender", color = Muted, fontSize = DS.TextCaption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = dpx(8)))
-                LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dpx(4))) {
+                LazyColumn(Modifier.fillMaxSize(), state = catState, verticalArrangement = Arrangement.spacedBy(dpx(4))) {
                     items(channels, key = { it.id }) { c ->
                         ChannelRow(c, c.id == ch.id,
                             if (c.id == ch.id) Modifier.trackFocus(ContentFocus.req) else Modifier.trackFocus(),

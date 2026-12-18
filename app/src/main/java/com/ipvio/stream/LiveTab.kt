@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -102,7 +103,12 @@ private fun FocusedBackdrop(focused: State<Item?>, modifier: Modifier) { LiveBac
 private fun FocusedNowPanel(focused: State<Item?>, fallback: Item?, compact: Boolean = false) { LiveNowPanel(focused.value ?: fallback, compact = compact) }
 
 @Composable
-fun LiveTab(liveAll: List<Item>, groupsAll: Map<String, List<Item>>, favsAll: List<Item>, onOpen: (Item) -> Unit, onPlayNow: (Item) -> Unit = onOpen) {
+fun LiveTab(
+    liveAll: List<Item>, groupsAll: Map<String, List<Item>>, favsAll: List<Item>, onOpen: (Item) -> Unit,
+    onPlayNow: (Item) -> Unit = onOpen,
+    /** T-221: the "Catch Up" action under the preview opens the archive of the highlighted channel. */
+    onArchive: (Item) -> Unit = {}
+) {
     val ctx = LocalContext.current
     // Several playlists: switch source with one press (All → Playlist 1 → Playlist 2 → …)
     val srcNames = PlaylistStore.sourceNames
@@ -631,11 +637,76 @@ fun LiveTab(liveAll: List<Item>, groupsAll: Map<String, List<Item>>, favsAll: Li
                             firstKey = kbFirst, onFocusChange = {}, onRight = { true }
                         )
                     }
-                } else FocusedNowPanel(focusedState, list.firstOrNull())
+                } else LivePreviewPane(focusedState, list.firstOrNull(), onPlay = onPlayNow, onArchive = onArchive, modifier = Modifier.fillMaxSize())
             }
                     }
 }
         ask?.let { a -> NameDialog(a.title, a.initial, onDismiss = { ask = null }) { a.onSave(it); ask = null } }
+    }
+}
+
+/**
+ * T-221: right-hand side of Live TV in the IBO arrangement: the picture of the highlighted channel (its last frame seen, and the
+ * muted preview when "Vorschau im TV-Guide" is on), under it the three actions of the reference (Catch Up, Favourite, Full
+ * screen) and the running show. Focusable with the remote: Right from the channel list lands on the actions, Left goes back.
+ */
+@Composable
+private fun LivePreviewPane(
+    focused: State<Item?>,
+    fallback: Item?,
+    onPlay: (Item) -> Unit,
+    onArchive: (Item) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val ctx = LocalContext.current
+    val ch = focused.value ?: fallback ?: return
+    val still = remember(ch.id, LiveStills.version) { LiveStills.model(ctx, ch) }
+    val logo = Xmltv.logoFor(ch)
+    val fav = Library.isFav(ch.id)
+    // A running preview needs a second connection of the provider: the same switch as the small picture in the TV guide
+    val liveOn = LiveSettings.guidePreview && !DevicePerf.reduceVisuals && !DemoMode.active
+    Column(modifier) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(DS.RadiusCard)).background(Color.Black)) {
+            if (still != null) AsyncImage(still, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            else if (logo != null) AsyncImage(logo, null, Modifier.align(Alignment.Center).fillMaxSize(0.45f), contentScale = ContentScale.Fit)
+            if (liveOn) LivePreview(ch, active = true, modifier = Modifier.fillMaxSize(), startDelayMs = 1_200L)
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .55f)))))
+            Box(Modifier.align(Alignment.TopStart).padding(dpx(12))) { LiveBadge() }
+            Text(
+                raw = true, text = ch.title, color = Color.White, fontSize = spx(20), fontWeight = FontWeight.Bold, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.BottomStart).padding(dpx(12))
+            )
+        }
+        Row(Modifier.fillMaxWidth().padding(top = dpx(14)), horizontalArrangement = Arrangement.spacedBy(dpx(12))) {
+            PreviewAction(AIcon.Catchup, Lang.tr("Archiv"), enabled = Catchup.has(ch), modifier = Modifier.weight(1f)) { onArchive(ch) }
+            PreviewAction(if (fav) AIcon.HeartFilled else AIcon.Heart, Lang.tr("Favoriten"), modifier = Modifier.weight(1f)) {
+                Library.toggleFav(ctx, ch.id)
+            }
+            PreviewAction(AIcon.External, Lang.tr("Vollbild"), modifier = Modifier.weight(1f)) { onPlay(ch) }
+        }
+        LiveNowPanel(ch, Modifier.padding(top = dpx(16)), compact = true)
+    }
+}
+
+/** One action under the preview: icon over the label, one focusable surface (IBO arrangement). */
+@Composable
+private fun PreviewAction(icon: AIcon, label: String, enabled: Boolean = true, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    var f by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(DS.RadiusField)
+    Column(
+        modifier.height(dpx(88)).clip(shape)
+            .background(if (f) DS.FocusFill else DS.Overlay1)
+            .border(DS.Line, if (f) DS.FocusFill else DS.Hairline, shape)
+            .onFocusChanged { f = it.isFocused }
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = dpx(8), vertical = dpx(10)),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
+    ) {
+        AppIcon(icon, if (f) DS.FocusInk else if (enabled) AccentMark else Muted, size = dpx(28))
+        Text(
+            label, color = if (f) DS.FocusInk else if (enabled) Color.White else Muted,
+            fontSize = spx(16), fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = dpx(6))
+        )
     }
 }
 

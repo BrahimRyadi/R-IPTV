@@ -333,23 +333,27 @@ fun RowTitle(
     }
 }
 
-/** A quick-access tile: gradient, icon, title, subtitle, arrow and an own motif on the right (no movie cover). */
+/**
+ * A quick-access tile of the start page: gradient, icon over the label, count below (IBO arrangement). No movie cover.
+ */
 class QuickTile(
     val title: String, val sub: String, val icon: Int, val c1: Color, val c2: Color, val iconColor: Color,
     /** Round 15: real image from the own library (scene image of a top title) instead of the drawn shape */
     val image: String? = null,
     /** Live TV: channel logos (favorites, recently watched) */
     val logos: List<String> = emptyList(),
+    /** Icon of the tile when it is not a sidebar area (e.g. Playlists): [icon] is then unused. */
+    val aicon: AIcon? = null,
     val onClick: () -> Unit
 )
 
-/** Five equally wide tiles across the whole row. */
+/** Equally wide tiles across the whole row (seven on the start page, as in the reference). */
 @Composable
 fun QuickTiles(tiles: List<QuickTile>) {
     Row(
-        Modifier.fillMaxWidth().padding(start = RowPadX + dpx(2), end = RowPadX, top = dpx(18))
+        Modifier.fillMaxWidth().padding(start = RowPadX + dpx(2), end = RowPadX, top = dpx(16))
             .onFocusChanged { if (it.hasFocus) Billboard.cardFocus = false },
-        horizontalArrangement = Arrangement.spacedBy(dpx(16))
+        horizontalArrangement = Arrangement.spacedBy(dpx(14))
     ) {
         tiles.forEach { t -> QuickTileCard(t, Modifier.weight(1f)) }
     }
@@ -362,40 +366,30 @@ private fun QuickTileCard(t: QuickTile, modifier: Modifier) {
     val shape = RoundedCornerShape(DS.RadiusCard)
     val fb = animateColorAsState(if (f) DS.FocusFill else Color.Transparent, focusTween(), label = "qtb")
     Box(
-        modifier.height(dpx(88)).graphicsLayer { scaleX = s; scaleY = s }.focusGlow(f, shape).clip(shape)
-            .background(Brush.horizontalGradient(listOf(t.c1, t.c2)))
+        modifier.height(dpx(150)).graphicsLayer { scaleX = s; scaleY = s }.focusGlow(f, shape).clip(shape)
+            .background(Brush.verticalGradient(listOf(t.c1, t.c2)))
             .border(DS.Line, t.iconColor.copy(alpha = .22f), shape)
             .drawnBorder(DS.PictureFocusBorder, DS.RadiusCard) { fb.value }
             .onFocusChanged { f = it.isFocused }
             .trackFocus()
             .clickable(onClick = t.onClick)
     ) {
-        // Motif on the right (drawn, matching the area), softly blended into the gradient
-        if (t.image != null) AsyncImage(smallBackdrop(t.image), null, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.72f), contentScale = ContentScale.Crop)
-        else if (t.logos.isNotEmpty()) Row(
-            Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = dpx(46)),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dpx(8))
+        // Picture of the area behind the label (movies, series), softly darkened so the text stays readable
+        if (t.image != null) {
+            AsyncImage(smallBackdrop(t.image), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(t.c1.copy(alpha = .5f), t.c2.copy(alpha = .95f)))))
+        } else Canvas(Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.7f).graphicsLayer { alpha = .6f }) { tileArt(t.icon, t.iconColor) }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.28f))))
+        // Icon over the label, count below: readable from the sofa and focusable as one surface
+        Column(
+            Modifier.fillMaxSize().padding(horizontal = dpx(10), vertical = dpx(12)),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
         ) {
-            t.logos.take(3).forEach { u ->
-                Box(Modifier.size(dpx(52)).clip(CircleShape).background(DS.Overlay3).padding(dpx(8)), contentAlignment = Alignment.Center) {
-                    AsyncImage(u, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                }
-            }
-        }
-        else Canvas(Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f)) { tileArt(t.icon, t.iconColor) }
-        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to t.c1, 0.38f to t.c1.copy(alpha = .85f), 0.7f to t.c1.copy(alpha = .15f), 1f to Color.Transparent)))
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.33f))))
-        Row(
-            Modifier.fillMaxSize().padding(start = dpx(22), end = dpx(20)),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dpx(16))
-        ) {
-            MenuIcon(t.icon, t.iconColor, Modifier.size(dpx(34)))
-            Column(Modifier.weight(1f)) {
-                Text(t.title, color = Color.White, fontSize = spx(18), fontWeight = FontWeight.Bold, maxLines = 1)
-                Text(t.sub, color = Tok.TextMid, fontSize = DS.TextHint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            AppIcon(AIcon.Right, Color.White, size = dpx(18))
+            if (t.aicon != null) AppIcon(t.aicon, t.iconColor, size = dpx(40)) else MenuIcon(t.icon, t.iconColor, Modifier.size(dpx(40)))
+            Text(t.title, color = Color.White, fontSize = spx(20), fontWeight = FontWeight.Bold, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = dpx(12)))
+            Text(t.sub, color = Tok.TextMid, fontSize = spx(15), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = dpx(4)))
         }
     }
 }
@@ -450,6 +444,35 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.tileArt(id: Int, c:
                 val x = w * .44f + k * h * .3f; val top = h * .14f + k * h * .05f
                 val p = Path().apply { moveTo(x, top); lineTo(x + h * .34f, top); lineTo(x + h * .34f, h * .92f); lineTo(x + h * .17f, h * .74f); lineTo(x, h * .92f); close() }
                 drawPath(p, if (k == 2) soft else c.copy(alpha = .12f)); drawPath(p, if (k == 2) strong else mid, style = line)
+            }
+        }
+        12 -> { // Catch Up: circular arrow
+            val cx = w * .68f; val cy = h * .5f; val r = h * .38f
+            drawCircle(soft, r, Offset(cx, cy)); drawCircle(strong, r, Offset(cx, cy), style = line)
+            val p = Path().apply {
+                moveTo(cx + r * .95f, cy - r * .5f); lineTo(cx + r * 1.2f, cy - r * .05f); lineTo(cx + r * .55f, cy - r * .1f); close()
+            }
+            drawPath(p, strong)
+        }
+        4 -> { // Search: magnifier
+            val cx = w * .64f; val cy = h * .42f; val r = h * .28f
+            drawCircle(soft, r, Offset(cx, cy)); drawCircle(strong, r, Offset(cx, cy), style = line)
+            drawLine(strong, Offset(cx + r * .72f, cy + r * .72f), Offset(cx + r * 1.45f, cy + r * 1.45f), line.width, StrokeCap.Round)
+        }
+        9 -> { // Playlists: two arrows pointing opposite ways
+            for (k in 0..1) { val y = h * (.4f + k * .2f); drawLine(mid, Offset(w * .42f, y), Offset(w * .82f, y), line.width, StrokeCap.Round) }
+            val a = Path().apply { moveTo(w * .74f, h * .32f); lineTo(w * .88f, h * .4f); lineTo(w * .74f, h * .48f); close() }
+            drawPath(a, strong)
+            val b = Path().apply { moveTo(w * .5f, h * .52f); lineTo(w * .36f, h * .6f); lineTo(w * .5f, h * .68f); close() }
+            drawPath(b, strong)
+        }
+        5 -> { // Settings: gear
+            val cx = w * .68f; val cy = h * .5f
+            drawCircle(soft, h * .34f, Offset(cx, cy)); drawCircle(strong, h * .2f, Offset(cx, cy), style = line)
+            for (k in 0 until 8) {
+                val a = Math.toRadians(k * 45.0)
+                drawLine(mid, Offset(cx + (h * .24f * Math.cos(a)).toFloat(), cy + (h * .24f * Math.sin(a)).toFloat()),
+                    Offset(cx + (h * .38f * Math.cos(a)).toFloat(), cy + (h * .38f * Math.sin(a)).toFloat()), line.width, StrokeCap.Round)
             }
         }
         else -> drawCircle(soft, h * .45f, Offset(w * .7f, h * .5f))

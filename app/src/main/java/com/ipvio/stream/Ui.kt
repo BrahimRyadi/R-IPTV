@@ -176,6 +176,14 @@ object DS {
     val TileFavorites = TileTone(Color(0xFF7F1D1D), Color(0xFF3A0B0B), Color(0xFFFB7185))
     /** Home quick tile "Meine Liste" (English label in the UI: My list). */
     val TileMyList = TileTone(Color(0xFF134E4A), Color(0xFF082725), Color(0xFF2DD4BF))
+    /** Start page tile "Catch Up" (the archive of the playlist). */
+    val TileCatchup = TileTone(Color(0xFF1E293B), Color(0xFF0B1220), Color(0xFF7DD3FC))
+    /** Start page tile "Search". */
+    val TileSearch = TileTone(Color(0xFF3F3F46), Color(0xFF18181B), Color(0xFFE4E4E7))
+    /** Start page tile "Change playlist". */
+    val TilePlaylist = TileTone(Color(0xFF134E4A), Color(0xFF082725), Color(0xFF34D399))
+    /** Start page tile "Settings". */
+    val TileSettings = TileTone(Color(0xFF312E81), Color(0xFF14123A), Color(0xFFA5B4FC))
     /**
      * T-212c: neutral quick tile of the styles Minimal and Modern dark: theme surface to background, icon and line in the colour
      * theme's highlight (colour 2, readable on every background, see T-215). Built from existing tokens, no new colour value.

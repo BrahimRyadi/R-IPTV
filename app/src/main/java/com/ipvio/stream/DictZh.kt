@@ -413,7 +413,7 @@ Letzter Fehler¦最近错误
 Fehler seit Start¦启动以来错误数
 Playlist neu laden¦重新加载播放列表
 Bericht kopieren¦复制报告
-IPVIO Diagnose¦IPVIO 诊断
+R IPTV Diagnose¦R IPTV 诊断
 Der Bericht enthält keine Adressen, Benutzernamen oder Passwörter. Er wird nur in die Zwischenablage kopiert und nirgendwohin gesendet.¦报告不含地址、用户名或密码，仅复制到剪贴板，不会发送到任何地方。
 Tonspur¦音轨
 Automatische Genres¦自动类型识别

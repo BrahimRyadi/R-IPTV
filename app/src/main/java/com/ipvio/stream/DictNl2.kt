@@ -160,7 +160,7 @@ Letzter Fehler¦Laatste fout
 Fehler seit Start¦Fouten sinds de start
 Playlist neu laden¦Playlist opnieuw laden
 Bericht kopieren¦Rapport kopiëren
-IPVIO Diagnose¦IPVIO-diagnose
+R IPTV Diagnose¦IPVIO-diagnose
 Der Bericht enthält keine Adressen, Benutzernamen oder Passwörter. Er wird nur in die Zwischenablage kopiert und nirgendwohin gesendet.¦Het rapport bevat geen adressen, gebruikersnamen of wachtwoorden. Het wordt alleen naar het klembord gekopieerd en nergens naartoe gestuurd.
 Tonspur¦Audiospoor
 Automatische Genres¦Automatische genres

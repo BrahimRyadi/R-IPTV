@@ -38,7 +38,7 @@ Letzter Fehler¦Остання помилка
 Fehler seit Start¦Помилки від запуску
 Playlist neu laden¦Перезавантажити плейлист
 Bericht kopieren¦Копіювати звіт
-IPVIO Diagnose¦Діагностика IPVIO
+R IPTV Diagnose¦Діагностика IPVIO
 Der Bericht enthält keine Adressen, Benutzernamen oder Passwörter. Er wird nur in die Zwischenablage kopiert und nirgendwohin gesendet.¦Звіт не містить адрес, імен користувачів чи паролів. Він лише копіюється в буфер обміну й нікуди не надсилається.
 Tonspur¦Звукова доріжка
 Automatische Genres¦Автоматичні жанри

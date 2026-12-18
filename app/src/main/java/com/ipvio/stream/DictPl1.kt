@@ -412,7 +412,7 @@ Letzter Fehler¦Ostatni błąd
 Fehler seit Start¦Błędy od startu
 Playlist neu laden¦Wczytaj playlistę ponownie
 Bericht kopieren¦Kopiuj raport
-IPVIO Diagnose¦Diagnostyka IPVIO
+R IPTV Diagnose¦Diagnostyka IPVIO
 Der Bericht enthält keine Adressen, Benutzernamen oder Passwörter. Er wird nur in die Zwischenablage kopiert und nirgendwohin gesendet.¦Raport nie zawiera adresów, nazw użytkowników ani haseł. Jest tylko kopiowany do schowka i nigdzie nie jest wysyłany.
 Tonspur¦Ścieżka audio
 Automatische Genres¦Automatyczne gatunki

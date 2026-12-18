@@ -201,7 +201,7 @@ Letzter Fehler¦שגיאה אחרונה
 Fehler seit Start¦שגיאות מאז ההפעלה
 Playlist neu laden¦טען מחדש פלייליסט
 Bericht kopieren¦העתק דוח
-IPVIO Diagnose¦אבחון IPVIO
+R IPTV Diagnose¦אבחון IPVIO
 Der Bericht enthält keine Adressen, Benutzernamen oder Passwörter. Er wird nur in die Zwischenablage kopiert und nirgendwohin gesendet.¦הדוח אינו כולל כתובות, שמות משתמש או סיסמאות. הוא מועתק ללוח בלבד ולא נשלח לשום מקום.
 Tonspur¦רצועת שמע
 Automatische Genres¦ז'אנרים אוטומטיים

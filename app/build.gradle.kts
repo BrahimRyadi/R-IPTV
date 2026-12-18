@@ -32,7 +32,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.rmath.riptv"
+        applicationId = "com.ipvio.stream"
         minSdk = 24
         targetSdk = 37
         // Raise both for every release; the GitHub release tag must match versionName (e.g. tag "v1.1").

@@ -90,7 +90,7 @@ object MdbListApi {
 
     /** One GET (blocking, call on IO): HTTP status and body (body only on success). null = no connection. */
     internal fun get(url: String): Pair<Int, String>? = try {
-        Net.base.newCall(Request.Builder().url(url).header("User-Agent", "IPVIO Stream/" + BuildConfig.VERSION_NAME).build())
+        Net.base.newCall(Request.Builder().url(url).header("User-Agent", "R IPTV/" + BuildConfig.VERSION_NAME).build())
             .execute().use { r -> r.code to (if (r.isSuccessful) r.body?.string().orEmpty() else "") }
     } catch (e: Exception) {
         null
@@ -107,7 +107,7 @@ object MdbListApi {
     suspend fun check(rawKey: String): String? = withContext(Dispatchers.IO) {
         val url = MdbListLogic.url(MdbListLogic.Request("imdb", "movie", "tt0111161"), rawKey) ?: return@withContext null
         try {
-            Net.base.newCall(Request.Builder().url(url).header("User-Agent", "IPVIO Stream/" + BuildConfig.VERSION_NAME).build()).execute().use { r ->
+            Net.base.newCall(Request.Builder().url(url).header("User-Agent", "R IPTV/" + BuildConfig.VERSION_NAME).build()).execute().use { r ->
                 when (MdbListLogic.outcome(r.code)) {
                     MdbListLogic.Outcome.OK, MdbListLogic.Outcome.NO_DATA -> null
                     MdbListLogic.Outcome.KEY_REJECTED -> "Schlüssel ungültig"
@@ -132,7 +132,7 @@ object MdbListApi {
             if (cached != null && MdbListLogic.fresh(cached, now)) { mem[name] = cached; return@withContext cached.ratings }
             if (now < pausedUntil) return@withContext emptyList()
             val url = MdbListLogic.url(req, loadKey(c)) ?: return@withContext emptyList()
-            val (code, body) = Net.base.newCall(Request.Builder().url(url).header("User-Agent", "IPVIO Stream/" + BuildConfig.VERSION_NAME).build())
+            val (code, body) = Net.base.newCall(Request.Builder().url(url).header("User-Agent", "R IPTV/" + BuildConfig.VERSION_NAME).build())
                 .execute().use { r -> r.code to (if (r.isSuccessful) r.body?.string().orEmpty() else "") }
             val outcome = MdbListLogic.outcome(code)
             val parsed = if (outcome == MdbListLogic.Outcome.OK) MdbListLogic.parse(body) else null

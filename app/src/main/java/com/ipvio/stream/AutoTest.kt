@@ -192,7 +192,7 @@ object AutoTest {
         delay(1_500)
         val fmt = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
         for ((at, msg) in Diag.history) if (at >= from) extra += fmt.format(java.util.Date(at)) + "  " + msg
-        val text = AutoTestLogic.report("IPVIO Stream automatic device test, phase $phase", checks, extra)
+        val text = AutoTestLogic.report("R IPTV automatic device test, phase $phase", checks, extra)
         withContext(Dispatchers.IO) {
             File(c.filesDir, "autotest-$phase.txt").writeText(text)
             File(c.filesDir, "autotest-$phase.done").writeText(if (checks.all { it.ok }) "PASS" else "FAIL")

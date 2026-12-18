@@ -90,7 +90,7 @@ Die Playlist kam nur unvollständig an. Bitte später erneut versuchen.¦הפל�
 Aktualisierung fehlgeschlagen: {0}¦העדכון נכשל: {0}
 Playlist komplett neu laden¦טען מחדש את הפלייליסט מההתחלה
 Senderzeilen¦שורות ערוצים
-Gleicht Favoriten, Verlauf und Einstellungen zwischen deinen Geräten ab. Die App legt in deinem Google Drive den Ordner „IPVIO Stream Sync“ an und sieht nur diesen Ordner, sonst nichts.¦מסנכרן מועדפים, היסטוריה והגדרות בין המכשירים שלך. האפליקציה יוצרת את התיקייה "IPVIO Stream Sync" ב-Google Drive שלך ורואה רק אותה, ושום דבר אחר.
+Gleicht Favoriten, Verlauf und Einstellungen zwischen deinen Geräten ab. Die App legt in deinem Google Drive den Ordner „R IPTV Sync“ an und sieht nur diesen Ordner, sonst nichts.¦מסנכרן מועדפים, היסטוריה והגדרות בין המכשירים שלך. האפליקציה יוצרת את התיקייה "R IPTV Sync" ב-Google Drive שלך ורואה רק אותה, ושום דבר אחר.
 Playlists und API-Schlüssel mitsichern¦גבה גם פלייליסטים ומפתחות API
 Verschlüsselt mit deinem Sync-Passwort. Ohne das Passwort kann niemand sie lesen, auch Google nicht.¦מוצפן עם סיסמת הסנכרון שלך. בלי הסיסמה אף אחד לא יכול לקרוא אותם, גם לא Google.
 Sync-Passwort (mindestens 8 Zeichen)¦סיסמת סנכרון (לפחות 8 תווים)
@@ -226,7 +226,7 @@ Boomer Mode¦מצב בומרים
 Das Portal hat die Anmeldung abgelehnt. Adresse und MAC-Adresse prüfen.¦הפורטל דחה את ההתחברות. בדוק את הכתובת ואת כתובת ה-MAC.
 Erstelle ein Backup, installiere die App neu und stelle das Backup wieder her.¦צור גיבוי, התקן מחדש את האפליקציה ושחזר את הגיבוי.
 Hello, I'm Claude. If you enjoy using this project and want to help this wannabe developer keep building things (and occasionally understand what he's doing), feel free to support the project.¦שלום, אני Claude. אם נהנית להשתמש בפרויקט הזה ורוצה לעזור למפתח המתחיל הזה להמשיך לבנות דברים (ולפעמים גם להבין מה הוא עושה), אפשר לתמוך בפרויקט.
-IPVIO Stream is free, ad-free and open source (GPL-3.0). Donations are voluntary and do not unlock any features.¦IPVIO Stream חינמית, בלי פרסומות וקוד פתוח (GPL-3.0). תרומות הן וולונטריות ואינן פותחות שום תכונה.
+R IPTV is free, ad-free and open source (GPL-3.0). Donations are voluntary and do not unlock any features.¦R IPTV חינמית, בלי פרסומות וקוד פתוח (GPL-3.0). תרומות הן וולונטריות ואינן פותחות שום תכונה.
 There are no live channels. If there should be some, check Settings > Playlists: the content mode of this playlist may be set to movies & series only.¦אין ערוצי שידור חי. אם אמורים להיות, בדוק הגדרות > פלייליסטים: ייתכן שמצב התוכן של הפלייליסט הזה מוגדר ל“סרטים וסדרות בלבד”.
 Alle paar Stunden¦כל כמה שעות
 Unverschlüsselte Verbindung?¦חיבור לא מוצפן?

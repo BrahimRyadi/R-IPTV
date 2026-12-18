@@ -75,8 +75,8 @@ noch nie¦ще ніколи
 Nächste Aktualisierung:¦Наступне оновлення:
 „Bei jedem Start“ lädt die Playlist bei jedem Öffnen der App. Die geplanten Varianten laufen auch im Hintergrund, solange das Gerät eingeschaltet und online ist, und holen verpasste Termine beim nächsten Start nach. „Nur von Hand“ nutzt immer den gespeicherten Stand; Neu laden geht jederzeit mit dem Knopf oben. Die Uhrzeit richtet sich nach deiner Zeitzone unter „Sprache & Region“.¦«Під час кожного запуску» завантажує плейлист щоразу, коли відкривається застосунок. Заплановані варіанти працюють і у фоновому режимі, поки пристрій увімкнено і є інтернет, а пропущені терміни надолужуються при наступному запуску. «Лише вручну» завжди використовує збережений стан; перезавантажити можна будь-коли кнопкою вгорі. Час визначається твоїм часовим поясом у «Мова та регіон».
 Zugangsdaten werden nur auf diesem Gerät gespeichert und hier nicht angezeigt. Es ist immer eine Playlist aktiv. Mit „Aktivieren“ wechselst du die Liste.¦Дані для входу зберігаються лише на цьому пристрої і тут не показуються. Завжди активний один плейлист. Список змінюється кнопкою «Активувати».
-IPVIO Stream · Version¦IPVIO Stream · Версія
-IPVIO Stream ist ein Player und liefert selbst keine Inhalte. Nutze nur Quellen, für die du eine Berechtigung hast.¦IPVIO Stream – це плеєр, який сам не надає вмісту. Використовуй лише джерела, на які маєш дозвіл.
+R IPTV · Version¦R IPTV · Версія
+R IPTV ist ein Player und liefert selbst keine Inhalte. Nutze nur Quellen, für die du eine Berechtigung hast.¦R IPTV – це плеєр, який сам не надає вмісту. Використовуй лише джерела, на які маєш дозвіл.
 Dieses Produkt verwendet die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert. Intro-Zeiten: TheIntroDB.¦Цей продукт використовує API TMDB, але не підтримується й не сертифікований TMDB. Час інтро: TheIntroDB.
 Systemeinstellungen der App¦Системні налаштування застосунку
 Setzt Ansicht, Design, Menü, Player, Ton und Start auf die Standardwerte. Playlists, Favoriten, Verlauf und Fortsetzen-Positionen bleiben erhalten. Zwischenspeicher leerst du unter „Speicher“.¦Повертає вигляд, оформлення, меню, плеєр, звук і запуск до стандартних значень. Плейлисти, улюблене, історія й позиції продовження зберігаються. Кеш очищається в розділі «Пам’ять».
@@ -173,7 +173,7 @@ bereit¦готово
 Installiert¦Встановлено
 Oder vom Handy senden (gleiches WLAN):¦Або надішли з телефону (та сама мережа Wi‑Fi):
 Bitte mit dem Internet verbinden¦Підключіться до інтернету
-So schaltest du IPVIO Stream frei – ohne etwas am Fernseher zu tippen:¦Так активується IPVIO Stream – без введення чогось на телевізорі:
+So schaltest du R IPTV frei – ohne etwas am Fernseher zu tippen:¦Так активується R IPTV – без введення чогось на телевізорі:
 1.  Öffne auf deinem Handy diese Adresse:¦1.  Відкрий на телефоні цю адресу:
 3.  Dieser Bildschirm schaltet sich danach automatisch frei.¦3.  Після цього цей екран активується автоматично.
 Prüfe …¦Перевірка …

@@ -65,7 +65,7 @@ keine¦ללא
 Installiert¦מותקן
 Oder vom Handy senden (gleiches WLAN):¦או שלח מהטלפון (אותה רשת Wi-Fi):
 Bitte mit dem Internet verbinden¦יש להתחבר לאינטרנט
-So schaltest du IPVIO Stream frei – ohne etwas am Fernseher zu tippen:¦איך לפתוח את IPVIO Stream בלי להקליד דבר בטלוויזיה:
+So schaltest du R IPTV frei – ohne etwas am Fernseher zu tippen:¦איך לפתוח את R IPTV בלי להקליד דבר בטלוויזיה:
 1.  Öffne auf deinem Handy diese Adresse:¦1.  פתח את הכתובת הזו בטלפון:
 3.  Dieser Bildschirm schaltet sich danach automatisch frei.¦3.  המסך הזה ייפתח אוטומטית לאחר מכן.
 Prüfe …¦בודק …

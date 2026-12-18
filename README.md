@@ -1,3 +1,12 @@
+# R IPTV
+
+**R IPTV is a personal build of [IPVIO Stream](https://github.com/Emrodev/IPVIO-Stream) (GPL-3.0), rebranded and maintained by Brahim Ryadi.**
+All credit for the application itself goes to the IPVIO Stream authors; the source stays under the GNU General Public License v3 (see [LICENSE](LICENSE)), and the upstream name and copyright notices are kept throughout the source.
+
+Changes in this fork, compared with upstream: the app is called R IPTV (label, launcher icon, TV banner, in-app name), the UI language ships as French, and the in-app updater points at this repository instead of upstream. Nothing else is changed yet.
+
+---
+
 # IPVIO Stream
 
 **A free, open-source IPTV player for Android TV, Google TV and Amazon Fire TV.** Built for the TV remote: live TV with TV guide and rewind, movies, series, sports and favourites, from your own playlists.

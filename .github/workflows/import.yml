@@ -12,10 +12,13 @@ jobs:
       - name: Apply the prepared R IPTV tree
         run: |
           set -e
-          curl -sSL -o /tmp/tree.zip "https://github.com/BrahimRyadi/R-IPTV/releases/download/bootstrap/riptv-tree.zip"
+          BASE="https://github.com/BrahimRyadi/R-IPTV/releases/download/bootstrap"
+          curl -sSL -o /tmp/tree.zip "$BASE/riptv-tree.zip"
           unzip -o -q /tmp/tree.zip -d .
+          curl -sSL -o /tmp/fix.zip "$BASE/riptv-fix.zip"
+          unzip -o -q /tmp/fix.zip -d .
           git config user.name "Brahim Ryadi"
           git config user.email "brahimryadi@users.noreply.github.com"
           git add -A
-          git commit -m "Rebrand as R IPTV: label, launcher icon, TV banner, French default, own updater"
+          git commit -m "Apply R IPTV source sync" || echo "nothing to commit"
           git push origin HEAD:main

@@ -1,0 +1,24 @@
+name: Import source sync
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the prepared R IPTV tree
+        run: |
+          set -e
+          curl -sSL -o /tmp/changes.zip "https://github.com/BrahimRyadi/R-IPTV/releases/download/bootstrap/changes.zip"
+          unzip -o -q /tmp/changes.zip -d .
+          git rm -q .github/workflows/import.yml
+          git rm -q .github/workflows/build.yml || true
+          git rm -q .github/workflows/pr-checks.yml || true
+          git config user.name "Brahim Ryadi"
+          git config user.email "brahimryadi@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebrand as R IPTV: label, launcher icon, TV banner, French default, own updater"
+          git push origin HEAD:main
